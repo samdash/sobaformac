@@ -27,9 +27,9 @@ assets/
 | Hero | Headline plus a looping "drag a photo to the screen edge" animation (pure HTML/CSS, no image or GIF) |
 | Overview | 12 cards, one per feature, each linking to its section |
 | Feature tour | One section per screenshot, with a title, description, three detail points, previous/next links and click-to-enlarge |
-| Feature rail | Sticky icon bar that jumps to any feature and highlights the one you are viewing |
+| Feature rail | Sticky icon bar that jumps to any feature and highlights the one you are viewing. While this bar is pinned the top bar stays hidden, so only one bar shows at a time; the top bar returns above and below the feature sections. Edge arrows appear when the bar has more items to scroll to. While the top bar is hidden, a small floating pill at the bottom-right keeps Get SOBA and the light/dark toggle within reach |
 | Built for daily use | 8 smaller product details |
-| Quick answers | FAQ |
+| Quick answers | 12 cards in a grid. Clicking a card opens its answer in a full-width panel directly under that card's row (no pop-up); click again, the close button or Esc to close, or use Next question |
 | Call to action | Links to Get SOBA and Release Notes |
 
 The 12 features, in order: Screen Edge, Add to Workspace, Quick Capture, Custom Commands, Drop, Later, Pinned, Clipboard, Workspaces, Workspace Lock, Timeline, Menu Bar.

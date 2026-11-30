@@ -33,7 +33,7 @@ html[data-theme="dark"] {
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 150px; background: var(--bg); }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; background: var(--bg); }
 body {
   margin: 0; min-height: 100vh; color: var(--text); overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
@@ -58,6 +58,7 @@ img { max-width: 100%; height: auto; display: block; }
   background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .25s;
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; width: fit-content; }
 .brand-icon { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; box-shadow: 0 4px 14px rgba(40,46,80,.18); }
@@ -114,7 +115,7 @@ html[data-theme="dark"] .i-moon { display: none; }
 .badge svg, .ico { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Feature rail (sticky per-image navigation) ---------- */
-.rail-wrap { position: sticky; top: 82px; z-index: 40; margin: 80px auto 10px; width: min(var(--wrap), calc(100% - 32px)); }
+.rail-wrap { position: sticky; top: 82px; transition: top .35s cubic-bezier(.2,.7,.2,1); z-index: 40; margin: 80px auto 10px; width: min(var(--wrap), calc(100% - 32px)); }
 .rail { display: flex; gap: 4px; padding: 6px; overflow-x: auto; scrollbar-width: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); }
 .rail::-webkit-scrollbar { display: none; }
 .rail a { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 11px; border-radius: 11px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: background .2s, color .2s; }
@@ -210,14 +211,6 @@ kbd, code { font: inherit; font-size: .88em; font-weight: 650; padding: 2px 8px;
 .card-static:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--line); }
 .card-eyebrow { margin-top: 16px; font-size: 11.5px; }
 .card-static h3 { margin-top: 6px; }
-.faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
-.faq-list details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0 20px; transition: border-color .2s; }
-.faq-list details[open] { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); box-shadow: var(--shadow-sm); }
-.faq-list summary { cursor: pointer; list-style: none; padding: 17px 0; font-weight: 650; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--accent); transition: transform .2s; }
-.faq-list details[open] summary::after { transform: rotate(45deg); }
-.faq-list p { margin: 0 0 18px; color: var(--muted); }
 .cta { width: min(920px, calc(100% - 40px)); margin: 110px auto 0; padding: 54px 28px; text-align: center; border-radius: 30px; background: linear-gradient(180deg, var(--accent-soft), transparent), var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .cta-icon { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 16px; box-shadow: 0 12px 28px rgba(40,46,80,.2); }
 .cta h2 { margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.035em; }
@@ -413,3 +406,62 @@ html[data-theme="dark"] .drag-demo {
   .dd-photo-file svg { opacity: .3; }
 }
 @media (max-width: 760px) { .drag-demo { margin-bottom: 26px; } .dd-stage { border-radius: 18px; } }
+
+/* ======================= Auto-hiding top bar + scrollable feature bar ======================= */
+html.nav-hidden .site-header { transform: translateY(calc(-100% - 30px)); opacity: 0; pointer-events: none; }
+html.nav-hidden .rail-wrap { top: 14px; }
+.rail-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--accent-ink); box-shadow: var(--shadow-sm); cursor: pointer; transition: background .2s, transform .2s; }
+.rail-arrow:hover { background: var(--accent-soft); }
+.rail-arrow[hidden] { display: none; }
+.rail-arrow svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.rail-prev { left: 10px; } .rail-next { right: 10px; }
+
+/* Floating Get SOBA + theme toggle: appears only while the top bar is hidden (home page) */
+.float-actions { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); opacity: 0; transform: translateY(14px); visibility: hidden; transition: opacity .3s, transform .3s, visibility 0s .3s; }
+html.nav-hidden .float-actions { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+@media (max-width: 760px) { .float-actions { right: 12px; bottom: 12px; } }
+
+/* ======================= Quick answers: card grid, answer opens in a div under the row ======================= */
+.faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.faq-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; font: inherit; color: inherit; padding: 22px 22px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .22s, box-shadow .22s, border-color .22s, background .22s; }
+.faq-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.faq-card:hover, .faq-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.faq-card:hover::before, .faq-card[aria-expanded="true"]::before { opacity: 1; }
+.faq-card .badge { transition: background .25s, color .25s, transform .25s; }
+.faq-card:hover .badge, .faq-card[aria-expanded="true"] .badge { background: var(--accent); color: #fff; }
+html[data-theme="dark"] .faq-card:hover .badge, html[data-theme="dark"] .faq-card[aria-expanded="true"] .badge { color: #15171f; }
+.faq-card:hover .badge { transform: rotate(-4deg) scale(1.05); }
+.faq-card h3 { position: relative; margin: 16px 0 6px; font-size: 17.5px; line-height: 1.25; letter-spacing: -.015em; }
+.faq-hook { position: relative; color: var(--muted); font-size: 14.5px; flex: 1; }
+.faq-more { position: relative; margin-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 650; color: var(--accent-ink); }
+.faq-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.faq-card:hover .faq-more svg { transform: translateY(2px); }
+.faq-more .lbl-close { display: none; }
+.faq-card[aria-expanded="true"] { border-color: var(--accent); box-shadow: var(--shadow); transform: none; }
+.faq-card[aria-expanded="true"] .lbl-open { display: none; }
+.faq-card[aria-expanded="true"] .lbl-close { display: inline; }
+.faq-card[aria-expanded="true"] .faq-more svg { transform: rotate(180deg); }
+/* notch pointing from the open card down into its answer */
+.faq-card[aria-expanded="true"]::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 16px; background: var(--card); border-right: 1px solid var(--accent); border-bottom: 1px solid var(--accent); transform: translateX(-50%) rotate(45deg); z-index: 3; }
+
+.faq-panel { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .42s cubic-bezier(.2,.8,.2,1), opacity .3s; scroll-margin-top: 110px; }
+.faq-panel[hidden] { display: none; }
+.faq-panel.open { grid-template-rows: 1fr; opacity: 1; }
+.faq-panel-wrap { min-height: 0; overflow: hidden; border-radius: 24px; }
+.faq-panel-body { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: start; padding: 34px 40px 32px; background: radial-gradient(80% 120% at 0% 0%, var(--accent-soft), transparent 60%), var(--card); border: 1px solid var(--accent); border-radius: 24px; box-shadow: var(--shadow); }
+.fp-head { display: flex; align-items: center; gap: 18px; }
+.fp-head .badge-lg { width: 60px; height: 60px; border-radius: 19px; background: var(--accent); color: #fff; }
+html[data-theme="dark"] .fp-head .badge-lg { color: #15171f; }
+.fp-head .badge-lg svg { width: 28px; height: 28px; }
+.fp-head .eyebrow { margin-bottom: 6px; }
+.fp-head h3 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.12; letter-spacing: -.03em; }
+.fp-text p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--muted); }
+.fp-next { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; font: inherit; font-size: 14px; font-weight: 650; color: var(--accent-ink); background: var(--accent-soft); border: 0; border-radius: 12px; cursor: pointer; transition: transform .2s; }
+.fp-next:hover { transform: translateX(3px); }
+.fp-next svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.faq-close { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
+.faq-close:hover { background: var(--accent-soft); }
+
+@media (max-width: 1000px) { .faq-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .faq-panel-body { grid-template-columns: 1fr; gap: 18px; padding: 26px 22px 24px; } .fp-head { padding-right: 34px; } }
+@media (max-width: 560px) { .faq-grid { grid-template-columns: 1fr; } }
