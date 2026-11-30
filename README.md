@@ -1,65 +1,68 @@
-# SOBA Static Website
+# SOBA: A Closer Look (Static Website)
 
-A dependency-free static landing/download site for SOBA.
+A dependency-free static site that tours SOBA for macOS feature by feature, using the 12 marketing screenshots in both light and dark mode. Plain HTML, CSS and JavaScript. There is no build step.
 
 ## Files
 
 ```text
-index.html
-styles.css
-script.js
+index.html            Home: hero animation, overview, 12 feature sections, daily-use cards, FAQ, call to action
+privacy.html          Privacy Policy
+terms.html            Terms of Use
+support.html          Help topics, with search
+release-notes.html    Release history (SOBA 1.6)
+coming-soon.html      "Get SOBA" page with the email sign-up form
+styles.css            All styles, light and dark themes
+script.js             Theme toggle, mobile menu, scroll-spy, lightbox, support search
 assets/
-  soba-brand.png
-downloads/
-  Soba.dmg             <-- put your release DMG here
+  soba-brand.png      App icon (header, footer, favicon, sign-up page)
+  email-drop-icon.png Icon on the sign-up page
+  dark/               12 dark-mode screenshots (.webp)
+  light/              12 light-mode screenshots (.webp)
 ```
 
-## Add your SOBA DMG
+## What's on the home page
 
-Copy your **Developer ID signed + notarized** release DMG to:
+| Section | Notes |
+| --- | --- |
+| Hero | Headline plus a looping "drag a photo to the screen edge" animation (pure HTML/CSS, no image or GIF) |
+| Overview | 12 cards, one per feature, each linking to its section |
+| Feature tour | One section per screenshot, with a title, description, three detail points, previous/next links and click-to-enlarge |
+| Feature rail | Sticky icon bar that jumps to any feature and highlights the one you are viewing |
+| Built for daily use | 8 smaller product details |
+| Quick answers | FAQ |
+| Call to action | Links to Get SOBA and Release Notes |
 
-```text
-downloads/Soba-1.3.1.dmg
-```
+The 12 features, in order: Screen Edge, Add to Workspace, Quick Capture, Custom Commands, Drop, Later, Pinned, Clipboard, Workspaces, Timeline, Ask SOBA, Menu Bar.
 
-The Download button in `index.html` already points to that file.
+## Light and dark mode
 
-If you want a versioned filename such as:
+- The theme starts from the visitor's system setting and is remembered in `localStorage` (`soba-theme`).
+- The header toggle switches the whole page and swaps every screenshot to its matching version.
+- Both versions of each screenshot are in the HTML; CSS shows the one that matches the theme. Hidden images are lazy-loaded, so only the visible set is downloaded.
 
-```text
-Soba-1.3.1.dmg
-```
+## Screenshots
 
-change this line in `index.html`:
+- Every screenshot is **2880 x 1880**, exported as WebP (about 200 KB each).
+- Filenames are the same in `assets/dark/` and `assets/light/`: `screen-edge`, `add-to-workspace`, `quick-capture`, `custom-commands`, `drop`, `later`, `pinned`, `clipboard`, `workspaces`, `timeline`, `ask-soba`, `menu-bar`.
 
-```html
-href="downloads/Soba-1.0.dmg"
-```
+### Replace a screenshot
 
-to:
+Export the new image at 2880 x 1880 and overwrite the file with the same name in both `assets/dark/` and `assets/light/`. No HTML changes are needed.
 
-```html
-href="downloads/Soba-1.3.1.dmg"
-```
+### Add a new feature
 
-## Customize before publishing
+1. Add `assets/dark/<name>.webp` and `assets/light/<name>.webp`.
+2. In `index.html`, copy an existing `<section class="feature" id="...">` block and update its id, title, description, image paths and previous/next links.
+3. Add a matching link in the feature rail (`.rail`) and a card in the overview (`.cards`).
+4. Update the previous/next links of the neighbouring sections.
 
-Search `index.html` for:
+## Before publishing
 
-- `support@example.com`
-- `Version 1.3.1`
-- `Apple silicon`
-- Privacy wording
-- Download filename
-
-You may also want to add:
-
-- A real privacy-policy page
-- A support page
-- Release notes
-- Minimum macOS version
-- Intel/Universal build information if applicable
-- SHA-256 checksum for the DMG
+- **Sign-up form:** `coming-soon.html` posts to Web3Forms with the access key already in the form. Send a test sign-up after deploying to confirm it arrives.
+- **Domain:** the old site used a `CNAME` file for `sobaformac.com`. It is not included here. Add it back if you host on GitHub Pages with the same domain.
+- **Legal text and dates:** `privacy.html` and `terms.html` say "Last updated: August 14, 2026". `release-notes.html` lists SOBA 1.6 as September 2026. Update these when the content changes.
+- **Contact:** all pages use `sobaformac@icloud.com`.
+- **Download:** the Get SOBA button goes to `coming-soon.html`. When a release is ready, point it at your download link or Mac App Store page.
 
 ## Local preview
 
@@ -75,9 +78,11 @@ Then open:
 http://localhost:8080
 ```
 
+Opening `index.html` directly from disk also works.
+
 ## Hosting
 
-This is plain static HTML/CSS/JS and can be hosted on:
+Plain static files, so any of these work:
 
 - GitHub Pages
 - Cloudflare Pages
@@ -86,56 +91,9 @@ This is plain static HTML/CSS/JS and can be hosted on:
 - Amazon S3 / CloudFront
 - Any ordinary web server
 
-## Recommended production download
+## Accessibility notes
 
-For direct distribution, use a final DMG that is:
-
-- Signed with Developer ID Application
-- Hardened Runtime enabled
-- Notarized by Apple
-- Stapled
-- Tested with Gatekeeper on a separate Mac
-
-## Public-site FAQ
-
-The public FAQ in `index.html` is intentionally customer-facing and explains how to use SOBA. Deployment, notarization, DMG placement, and hosting instructions belong only in this README.
-
-## Quick Capture examples
-
-The website includes customer-facing SOBA examples for JSON, Image, PDF, and Address contextual actions using the supplied SOBA screenshots.
-
-## Quick Capture showcase
-
-The website now showcases six contextual SOBA workflows in a 2-column grid:
-
-1. JSON
-2. Image
-3. PDF
-4. Address
-5. Unix timestamp
-6. Terminal command
-
-## Smart Actions and drag-to-edge
-
-The site now includes customer-facing examples for Image, PDF, and Folder/Project contextual Actions, plus a drag-to-edge section explaining configurable right/left/top/bottom activation and dynamic actions based on item type.
-
-
-## Newly reflected product features
-
-The public site now documents:
-
-- Keyboard-only navigation
-- First-run onboarding / guided tour
-- Undo for reversible destructive actions
-- Optional iCloud sync for preferences and pins
-- Focus Mode awareness
-- Fuzzy shelf search
-
-The Privacy and Terms pages were also updated to disclose the optional iCloud feature.
-
-## Navbar and product mockups update
-
-- Header now matches the requested layout: SOBA identity at left, navigation centered, and labeled Light/Dark control fixed at the top-right.
-- Removed the header Download button to keep the top bar clean.
-- The six Quick Capture examples are no longer raw screenshots. They are reconstructed, polished HTML/CSS representations based on the actual SOBA UI and preserve the real button/action names, including dropdown indicators.
-- The reconstructed SOBA windows remain dark in both website themes so the product UI remains visually consistent.
+- Skip-to-content link on every page.
+- Screenshots have descriptive alt text, with the mode stated (light or dark).
+- The hero animation has a text description and is replaced by a still frame when the visitor has "reduce motion" turned on.
+- Keyboard focus is visible, and the lightbox closes with Esc.

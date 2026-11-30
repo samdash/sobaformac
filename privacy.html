@@ -1,141 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f7fb">
-<link rel="icon" type="image/png" href="assets/soba-brand.png">
-<link rel="stylesheet" href="styles.css"><title>SOBA Privacy Policy</title>
-<script id="soba-page-theme">
-(function () {
-  const KEY = "soba-theme";
-
-  function preferredTheme() {
-    const saved = localStorage.getItem(KEY);
-    if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark" : "light";
-  }
-
-  function updateToggle() {
-    const btn = document.querySelector(".theme-toggle");
-    if (!btn) return;
-    const current = document.documentElement.dataset.theme || preferredTheme();
-    const next = current === "dark" ? "light" : "dark";
-    btn.setAttribute("aria-label", "Switch to " + next + " mode");
-    btn.setAttribute("title", "Switch to " + next + " mode");
-  }
-
-  function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem(KEY, theme);
-    updateToggle();
-  }
-
-  // Apply before interaction to avoid mismatch.
-  document.documentElement.dataset.theme = preferredTheme();
-
-  document.addEventListener("DOMContentLoaded", function () {
-    updateToggle();
-
-    const btn = document.querySelector(".theme-toggle");
-    if (btn) {
-      btn.addEventListener("click", function () {
-        const current = document.documentElement.dataset.theme || preferredTheme();
-        applyTheme(current === "dark" ? "light" : "dark");
-      });
-    }
-  });
-})();
-</script>
-
-</head><body>
-<div class="page-glow page-glow-one"></div><div class="page-glow page-glow-two"></div>
-<header class="site-header">
-    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
-  <span></span><span></span><span></span>
-</button>
-    <a class="brand brand-rich" href="index.html" aria-label="SOBA home">
-      <img src="assets/soba-brand.png" alt="" class="brand-icon" /></a>
-
-    <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
-      <a href="index.html#features"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 12 8-6 2 3 6-2 1-3-6-4 4Z"/></svg><span class="nav-label">Drag</span></a>
-      <a href="index.html#quick-capture-shortcut"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg><span class="nav-label">Capture</span></a>
-      <a href="index.html#smart-actions"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/></svg><span class="nav-label">Smart Actions</span></a>
-      <a href="index.html#workspaces">What's New</a>
-      <a href="index.html#clipboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2"/><path d="M9 10h6M9 14h6"/></svg><span class="nav-label">Clipboard</span></a>
-      <a href="index.html#more"><svg class="nav-icon nav-icon-more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="nav-label">More</span></a></nav>
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="How SOBA handles your content and permissions.">
+  <title>Privacy Policy &mdash; SOBA</title>
+  <link rel="icon" type="image/png" href="assets/soba-brand.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){var s=null;try{s=localStorage.getItem("soba-theme")}catch(e){}
+    document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();
+  </script>
+</head>
+<body id="top" class="">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    <a class="brand" href="index.html" aria-label="SOBA home"><img src="assets/soba-brand.png" alt="" class="brand-icon" width="34" height="34"><span class="brand-name">SOBA</span></a>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary"><a href="index.html#screen-edge"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg><span class="nav-label">Capture</span></a><a href="index.html#drop"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 4v10m0 0-3.5-3.5M12 14l3.5-3.5"/></svg><span class="nav-label">Shelf</span></a><a href="index.html#clipboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2"/><path d="M9 10h6M9 14h6"/></svg><span class="nav-label">Clipboard</span></a><a href="index.html#workspaces"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg><span class="nav-label">Workspaces</span></a><a href="index.html#timeline"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h12"/><circle cx="18" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg><span class="nav-label">Timeline</span></a><a href="index.html#menu-bar"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="nav-label">More</span></a></nav>
     <div class="header-actions">
-      <a class="nav-get-soba" href="coming-soon.html">Get SOBA</a>
-      <button class="theme-toggle theme-icon-toggle" type="button"
-        aria-label="Switch to dark mode" title="Switch to dark mode">
-        <span class="theme-icon" aria-hidden="true"></span>
+      <a class="btn btn-solid btn-sm" href="coming-soon.html">Get SOBA</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
       </button>
     </div>
   </header>
-<main><section class="legal-hero"><div class="eyebrow">Privacy</div><h1>Privacy Policy</h1><p>How SOBA handles your content and permissions.</p></section>
-<section class="content-page"><div class="content-card">
-<h2>Privacy first</h2>
-<p>SOBA is designed as a local-first Mac utility. Its core features work with content you choose to place in SOBA, such as files, folders, clipboard text, images, PDFs, URLs, screenshots, and other local items.</p>
-<h3>What SOBA processes</h3><p>Depending on the features you use, SOBA may process file paths, clipboard content, screenshots, images, document metadata, URLs, text, and device-sharing information on your Mac.</p>
-<h3>Local processing</h3><p>SOBA's core workflows are intended to happen locally on your Mac. Content you use with SOBA is not uploaded to a SOBA cloud service merely to support Drop, Later, Pin, Quick Capture, or contextual Actions.</p>
-<h3>Sharing</h3><p>If you use Share, SOBA may transfer content to a destination you explicitly select. Where supported, SOBA is designed to prefer direct or local-first transfer behavior.</p>
-<h3>Clipboard</h3><p>SOBA uses clipboard content only when you invoke clipboard-related features. Clipboard content is not intended to be used for advertising or profiling.</p>
-<h3>Files and folders</h3><p>SOBA may retain references needed for features such as Drop or Later. SOBA should not modify or delete your original files unless you explicitly request an action that does so.</p>
-
-<h3>Optional iCloud sync</h3>
-<p>If you enable iCloud sync, SOBA may store supported preferences and pin data in your Apple iCloud account so those items can stay in sync across your Macs. This is optional and uses Apple's iCloud infrastructure rather than a SOBA-operated cloud account.</p>
-<h3>QR codes</h3><p>When you create a QR code from text or a URL, SOBA encodes that content directly into the QR image. The receiving phone can read it with its Camera app and does not need a SOBA account or installation.</p><h3>Permissions</h3><p>macOS permissions may be requested for specific features. SOBA should request access only when the related feature is used.</p>
-<h3
-        <h2>Workspaces</h2>
-        <p>Workspace names and collected items follow the same local-first model as the rest of SOBA. If optional iCloud sync is enabled, supported synced data uses your own iCloud account.</p>
-
-<h2>Contact</h2></h3><p>Privacy questions: <a href="mailto:sobaformac@icloud.com">sobaformac@icloud.com</a></p>
-<p class="legal-note">Last updated: August 14, 2026.</p>
-</div>
-</section>
-</main>
-<footer class="site-footer">
-<a class="brand footer-brand" href="index.html"><img src="assets/soba-brand.png" alt="" class="brand-icon"><span>SOBA</span></a>
-<p>Your Mac Sidekick · Always within reach.</p>
-<div class="footer-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="release-notes.html">Release Notes</a><a href="coming-soon.html">Download</a></div>
-<p class="copyright">© 2026 SOBA. All rights reserved.</p>
-</footer>
-<script id="soba-mobile-nav">
-(function(){
-  const btn = document.querySelector('.mobile-menu-toggle');
-  const nav = document.querySelector('.site-header .nav-links');
-  if(!btn || !nav) return;
-
-  function closeMenu(){
-    nav.classList.remove('mobile-open');
-    btn.setAttribute('aria-expanded','false');
-    btn.setAttribute('aria-label','Open navigation');
-  }
-
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    const open = nav.classList.toggle('mobile-open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  });
-
-  nav.addEventListener('click', function(e){
-    if(e.target.closest('a')) closeMenu();
-  });
-
-  document.addEventListener('click', function(e){
-    if(!nav.contains(e.target) && !btn.contains(e.target)) closeMenu();
-  });
-
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closeMenu();
-  });
-
-  window.addEventListener('resize', function(){
-    if(window.innerWidth > 900) closeMenu();
-  });
-})();
-</script>
-
-</body></html>
+  <main id="content">
+    <section class="page-hero">
+      <span class="badge badge-lg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      <div class="eyebrow">Privacy</div>
+      <h1>Privacy Policy</h1>
+      <p>How SOBA handles your content and permissions.</p>
+    </section>
+    <div class="doc-layout">
+      <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><a href="#privacy-first">Privacy first</a><a href="#what-soba-processes">What SOBA processes</a><a href="#local-processing">Local processing</a><a href="#sharing">Sharing</a><a href="#clipboard">Clipboard</a><a href="#files-and-folders">Files and folders</a><a href="#optional-icloud-sync">Optional iCloud sync</a><a href="#qr-codes">QR codes</a><a href="#permissions">Permissions</a><a href="#workspaces">Workspaces</a><a href="#contact">Contact</a></aside>
+      <article class="doc">
+        <section id="privacy-first"><h2>Privacy first</h2><p>SOBA is designed as a local-first Mac utility. Its core features work with content you choose to place in SOBA, such as files, folders, clipboard text, images, PDFs, URLs, screenshots and other local items.</p></section><section id="what-soba-processes"><h2>What SOBA processes</h2><p>Depending on the features you use, SOBA may process file paths, clipboard content, screenshots, images, document metadata, URLs, text and device-sharing information on your Mac.</p></section><section id="local-processing"><h2>Local processing</h2><p>SOBA's core workflows are intended to happen locally on your Mac. Content you use with SOBA is not uploaded to a SOBA cloud service merely to support Drop, Later, Pin, Quick Capture or contextual Actions.</p></section><section id="sharing"><h2>Sharing</h2><p>If you use Share, SOBA may transfer content to a destination you explicitly select. Where supported, SOBA is designed to prefer direct or local-first transfer behavior.</p></section><section id="clipboard"><h2>Clipboard</h2><p>SOBA uses clipboard content only when you invoke clipboard-related features. Clipboard content is not intended to be used for advertising or profiling.</p></section><section id="files-and-folders"><h2>Files and folders</h2><p>SOBA may retain references needed for features such as Drop or Later. SOBA should not modify or delete your original files unless you explicitly request an action that does so.</p></section><section id="optional-icloud-sync"><h2>Optional iCloud sync</h2><p>If you enable iCloud sync, SOBA may store supported preferences and pin data in your Apple iCloud account so those items can stay in sync across your Macs. This is optional and uses Apple's iCloud infrastructure rather than a SOBA-operated cloud account.</p></section><section id="qr-codes"><h2>QR codes</h2><p>When you create a QR code from text or a URL, SOBA encodes that content directly into the QR image. The receiving phone can read it with its Camera app and does not need a SOBA account or installation.</p></section><section id="permissions"><h2>Permissions</h2><p>macOS permissions may be requested for specific features. SOBA should request access only when the related feature is used.</p></section><section id="workspaces"><h2>Workspaces</h2><p>Workspace names and collected items follow the same local-first model as the rest of SOBA. If optional iCloud sync is enabled, supported synced data uses your own iCloud account.</p></section><section id="contact"><h2>Contact</h2><p>Privacy questions: <a href="mailto:sobaformac@icloud.com">sobaformac@icloud.com</a></p></section>
+        <p class="doc-note">Last updated: August 14, 2026</p>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><img src="assets/soba-brand.png" alt="" class="brand-icon" width="34" height="34"><span class="brand-name">SOBA</span></a>
+    <p class="tagline">Always within reach.</p>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="release-notes.html">Release Notes</a>
+      <a href="coming-soon.html">Download</a>
+    </div>
+    <p class="copyright">&copy; <span id="year"></span> SOBA. All rights reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,477 +1,303 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XGHD733RBC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-XGHD733RBC');
-</script>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="SOBA for macOS — Drop, Later, Pin, Share and act on anything. Always within reach." />
-  <meta name="theme-color" content="#f7f7fb" />
-  <title>SOBA — Always within reach.</title>
-  <link rel="icon" type="image/png" href="assets/soba-brand.png" />
-  <link rel="stylesheet" href="styles.css" />
-<script>
-(function(){const K="soba-theme";const saved=localStorage.getItem(K);const pref=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved||pref;
-addEventListener("DOMContentLoaded",()=>{const bs=document.querySelectorAll("[data-theme-choice]");function u(){bs.forEach(b=>b.classList.toggle("active",b.dataset.themeChoice===document.documentElement.dataset.theme))}bs.forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.themeChoice;localStorage.setItem(K,b.dataset.themeChoice);u()});u()})})();
-</script></head>
-
-<body>
-  <div class="page-glow page-glow-one"></div>
-  <div class="page-glow page-glow-two"></div>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A closer look at SOBA for macOS: screen edge, quick capture, drop, later, pinned, clipboard, workspaces, timeline and more, in light and dark.">
+  <title>SOBA &mdash; A closer look</title>
+  <link rel="icon" type="image/png" href="assets/soba-brand.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){var s=null;try{s=localStorage.getItem("soba-theme")}catch(e){}
+    document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");})();
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to content</a>
 
   <header class="site-header">
-    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
-  <span></span><span></span><span></span>
-</button>
-    <a class="brand brand-rich" href="#top" aria-label="SOBA home">
-      <img src="assets/soba-brand.png" alt="" class="brand-icon" /></a>
-
-    <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
-      <a href="#features"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 12 8-6 2 3 6-2 1-3-6-4 4Z"/></svg><span class="nav-label">Drag</span></a>
-      <a href="#quick-capture-shortcut"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg><span class="nav-label">Capture</span></a>
-      <a href="#smart-actions"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/></svg><span class="nav-label">Smart Actions</span></a>
-      <a href="#timeline"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span class="nav-label">Timeline</span></a>
-      <a href="#workspaces"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span class="nav-label">Workspaces</span></a>
-      <a href="#clipboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2"/><path d="M9 10h6M9 14h6"/></svg><span class="nav-label">Clipboard</span></a>
-      <a href="#more"><svg class="nav-icon nav-icon-more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="nav-label">More</span></a></nav>
-
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    <a class="brand" href="#top" aria-label="SOBA home"><img src="assets/soba-brand.png" alt="" class="brand-icon" width="34" height="34"><span class="brand-name">SOBA</span></a>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary"><a href="#screen-edge"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg><span class="nav-label">Capture</span></a><a href="#drop"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 4v10m0 0-3.5-3.5M12 14l3.5-3.5"/></svg><span class="nav-label">Shelf</span></a><a href="#clipboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2"/><path d="M9 10h6M9 14h6"/></svg><span class="nav-label">Clipboard</span></a><a href="#workspaces"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg><span class="nav-label">Workspaces</span></a><a href="#timeline"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h12"/><circle cx="18" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg><span class="nav-label">Timeline</span></a><a href="#menu-bar"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="nav-label">More</span></a></nav>
     <div class="header-actions">
-      <a class="nav-get-soba" href="coming-soon.html">Get SOBA</a>
-      <button class="theme-toggle theme-icon-toggle" type="button"
-        aria-label="Switch to dark mode" title="Switch to dark mode">
-        <span class="theme-icon" aria-hidden="true"></span>
+      <a class="btn btn-solid btn-sm" href="coming-soon.html">Get SOBA</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
       </button>
     </div>
   </header>
 
-  <main id="top">
-    
+  <main>
     <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow">Your everyday Mac workspace</div>
-        <h1>Everything you need,<br><span>always within reach.</span></h1>
-        <p class="hero-subtitle">
-          Capture anything. Keep it for later, pin it, organize it into Workspaces,
-          or act on it instantly — without breaking your flow.
-        </p>
-
-        <div class="hero-actions">
-          <a class="button button-primary button-large" href="coming-soon.html">
-            <span class="apple-mark">⌘</span>
-            Get SOBA
-          </a>
-          <a class="button button-secondary button-large" href="#features">See how it works</a>
-        </div>
-
-
-<div class="hero-meta">
-          <span>Native macOS</span>
-          <span class="dot">•</span>
-          <span>Local-first</span>
-          <span class="dot">•</span>
-          <span>No account required</span>
-        </div>
-
-      </div>
-
-      <div class="hero-visual">
-        <div class="icon-halo"></div>
-        <img class="hero-icon" src="assets/soba-brand.png" alt="SOBA — Always within reach." />
-      </div>
-    </section>
-
-    <section class="why-soba">
-      <div class="eyebrow">Why SOBA?</div>
-      <p>SOBA is the temporary place between finding something and deciding what to do with it.</p>
-    </section>
-<span id="screen-edge" class="nav-anchor-alias" aria-hidden="true"></span>
-    <section class="section drag-modes-section" id="features">
-      <div class="drag-modes-shell">
-        <div class="drag-modes-heading">
-          <div class="eyebrow">Drag to SOBA</div>
-          <h2>Drag to the edge.<br>SOBA knows where it goes.</h2>
-          <p>Use the same screen-edge gesture whether you are collecting for a Workspace or just need SOBA for something quick.</p>
-        </div>
-        <img src="assets/just_drag_animated.gif" data-dark-src="assets/just_drag_animated.gif" data-light-src="assets/just_drag_light_animated.gif" alt="Drag any file, image, or text to the screen edge and SOBA catches it instantly" class="workspace-collecting-image">
-		<p>One edge. Two smart ways to drop.</p>
-		<img src="assets/screen-edge.png" data-dark-src="assets/screen-edge.png" data-light-src="assets/screen-edge-light.jpeg" alt="SOBA collecting Africa Trip.pdf into the active Africa Trip Workspace" class="workspace-collecting-image">
-
-      </div>
-    </section>
-
-<section class="section flow-showcase" id="whats-new">
-
-      <div id="quick-capture-shortcut" class="quick-capture-shortcut-anchor">
-<section class="shortcut-strip" aria-label="SOBA core actions">
-      <div class="shortcut-copy">
-        <span class="shortcut-key">⌥ S</span>
-        <span>Open SOBA from anywhere.</span>
-      </div>
-      <div class="shortcut-actions">
-        <span>DROP</span><i></i>
-        <span>LATER</span><i></i>
-        <span>PIN</span><i></i>
-        <span>SHARE</span><i></i>
-        <span>ACTIONS</span>
-      </div>
-    </section>
-</div>
-
-      <article class="showcase-panel" id="quick-capture">
-        <div class="showcase-copy">
-          <div class="eyebrow">Quick Capture</div>
-          <h3>Type, paste, or drop anything.</h3>
-          <p>Open Quick Capture from anywhere and bring something into SOBA without breaking your flow.</p>
-        </div>
-        <div class="visual-frame">
-          <div class="quick-mock quick-mock-v2">
-            <div class="quick-v2-top">
-              <div class="quick-brand"><span class="mini-soba">S</span><strong>SOBA</strong></div><span>×</span>
-            </div>
-            <div class="quick-v2-field">Type, paste, or drop anything…</div>
-            <div class="quick-v2-tools"><span>⌘V Paste</span><i></i><span>Aa Type</span><i></i><span>↓ Drop</span></div>
-            <div class="quick-v2-hint">✦ SOBA will understand what it is and suggest actions.</div>
+      <div class="drag-demo" role="img" aria-label="Animation: a photo is dragged from a Finder window to the screen edge, where SOBA catches it on a shelf.">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+          <linearGradient id="dd-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd7f5"/><stop offset="1" stop-color="#e4eefb"/></linearGradient>
+          <symbol id="dd-photo" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="7" fill="url(#dd-sky)" stroke="#8d97c9" stroke-width="1.5"/><circle cx="34" cy="14" r="4.2" fill="#fff"/><path d="M4 38 17 21l9 11 6-7 12 15v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="#5f6a8f"/><path d="M17 21l5 6.3-3 1.2-3-3.2Z" fill="#8791b3"/></symbol>
+        </defs></svg>
+        <div class="dd-stage" aria-hidden="true">
+          <div class="dd-menubar"><span class="dd-m"></span><span class="dd-m"></span><span class="dd-m"></span><img class="dd-menu-soba" src="assets/soba-brand.png" alt=""></div>
+          <div class="dd-win">
+            <div class="dd-title"><span class="dd-dots"><b></b><b></b><b></b></span><span class="dd-wt">Documents</span></div>
+            <div class="dd-side"><i></i><i></i><i class="on"></i><i></i><i></i></div>
           </div>
-        </div>
-      </article>
+          <div class="dd-file" style="--x:27;--y:22"><svg viewBox="0 0 40 48"><path d="M6 2h20l10 10v34H6Z" class="dd-paper"/><path d="M26 2v10h10" class="dd-fold"/><rect x="10" y="27" width="20" height="10" rx="2.5" fill="#c9858c"/><path d="M13.5 30h13M13.5 33.5h8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></svg><span>Report.pdf</span></div>
+          <div class="dd-file dd-photo-file" style="--x:40;--y:22"><svg viewBox="0 0 48 48"><use href="#dd-photo"/></svg><span>Photo.jpg</span></div>
+          <div class="dd-file" style="--x:53;--y:22"><svg viewBox="0 0 40 48"><path d="M6 2h20l10 10v34H6Z" class="dd-paper"/><path d="M26 2v10h10" class="dd-fold"/><path d="M11 22h18M11 28h18M11 34h12" stroke="#a3a9b8" stroke-width="2.2" stroke-linecap="round"/></svg><span>Notes.txt</span></div>
+          <div class="dd-file" style="--x:27;--y:38"><svg viewBox="0 0 48 40"><path d="M3 8a3 3 0 0 1 3-3h13l4 4h18a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#8fa6d8"/><path d="M3 15a3 3 0 0 1 3-3h36a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#a9bde6"/></svg><span>Project</span></div>
 
-      
-
-      <article class="showcase-panel" id="smart-actions">
-        <div class="showcase-copy">
-          <div class="eyebrow">Smart recognition</div>
-          <h3>SOBA knows what you collected.</h3>
-          <p>Useful actions change with the content. If there is ambiguity, SOBA asks instead of guessing.</p>
-        </div>
-        <div class="visual-frame">
-          <div class="smart-pair">
-            <div class="smart-item-window">
-              <div class="action-top"><strong>SOBA</strong><span>Clear&nbsp;&nbsp;×</span></div>
-              <div class="action-input">☰ &nbsp;1234567890487698764592</div>
-              <div class="action-card">
-                <div class="action-kind">
-                  <span class="kind-badge tracking">◇</span>
-                  <div><strong>TRACKING NUMBER</strong><small>Shipping tracking number detected</small></div>
-                  <b>Recognized</b>
-                </div>
-                <div class="action-buttons"><button>Later⌄</button><button>Pin</button><button>Share⌄</button></div>
-                <div class="action-buttons secondary"><button class="workspace-btn">▦ Add to Workspace⌄</button><button>•••⌄</button></div>
-              </div>
-            </div>
-            <div class="carrier-picker">
-              <span class="carrier-icon">S</span><strong>Which carrier?</strong>
-              <p>This tracking number's format matches more than one carrier.</p>
-              <button class="primary">FedEx</button><button>USPS</button><button>Cancel</button>
-            </div>
+          <div class="dd-zone"><span class="dd-zone-label">Drop at<br>the edge</span></div>
+          <div class="dd-shelf">
+            <div class="dd-shelf-head"><img src="assets/soba-brand.png" alt=""><b>SOBA</b><em>Drop &middot; 1 item</em></div>
+            <div class="dd-row"><svg viewBox="0 0 48 48"><use href="#dd-photo"/></svg><div><b>Photo.jpg</b><small>Dropped</small></div></div>
+            <div class="dd-toast"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg>Added to SOBA</div>
           </div>
+          <div class="dd-ghost"><svg viewBox="0 0 48 48"><use href="#dd-photo"/></svg></div>
+          <svg class="dd-cursor" viewBox="0 0 24 28"><path d="M3 2v18l4.8-4.4 3.4 7.6 3-1.4-3.3-7.4H18Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </div>
-      </article>
-
-      <article class="showcase-panel">
-        <div class="showcase-copy">
-          <div class="eyebrow">Useful next actions</div>
-          <h3>The right options, right there.</h3>
-          <p>Addresses can open Maps. Phone numbers can call or add to Contacts. JSON can validate or format—all without hunting through menus.</p>
-        </div>
-        <div class="visual-frame">
-          <div class="action-three">
-            <div class="mini-action-card">
-              <div class="mini-action-head"><span class="kind-badge location">⌖</span><div><strong>ADDRESS</strong><small>Location detected</small></div></div>
-              <div class="mini-action-menu"><span>Maps</span><span>Copy Plain Text</span></div>
-            </div>
-            <div class="mini-action-card">
-              <div class="mini-action-head"><span class="kind-badge phone">☎</span><div><strong>PHONE</strong><small>Phone number detected</small></div></div>
-              <div class="mini-action-menu"><span>Call</span><span>Copy Plain Text</span><span>Add to Contacts</span></div>
-            </div>
-            <div class="mini-action-card">
-              <div class="mini-action-head"><span class="kind-badge json">{}</span><div><strong>JSON</strong><small>Valid structure detected</small></div></div>
-              <div class="mini-action-menu"><span>Validate</span><span>Compact / Minify</span><span>Escape</span><span>Copy as Java String</span></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
+        <p class="dd-caption">Just drag. SOBA is there.</p>
+      </div>
+      <div class="eyebrow">A closer look</div>
+      <h1>Everything you need,<br><span>always within reach.</span></h1>
+      <p class="hero-sub">Twelve screens that show how SOBA captures, keeps and brings back the things you work with, shown in both light and dark.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#screen-edge">Start the tour</a>
+        <a class="btn btn-ghost" href="#overview">Browse all 12</a>
+      </div>
+      <p class="hero-meta">Native macOS &nbsp;&middot;&nbsp; Local-first &nbsp;&middot;&nbsp; No account required</p>
     </section>
 
-
-<section class="section timeline-web-section" id="timeline">
-  <div class="section-heading timeline-web-heading">
-    <div class="eyebrow">Timeline</div>
-    <h2>Remember what you worked on.</h2>
-    <p>
-      SOBA doesn’t just help with what you need now. It helps you find your way back
-      to what you were doing. Timeline turns your Mac activity into a visual history,
-      helping you understand where your day went and quickly return to the context behind your work.
-    </p>
-  </div>
-
-  <div class="timeline-web-visual">
-    <img
-      src="assets/timeline-dark.png" data-dark-src="assets/timeline-dark.png" data-light-src="assets/timeline-light.png"
-      alt="SOBA Timeline showing hourly activity cards, Ask SOBA, and a Time Spent summary"
-      class="timeline-feature-image"
-    />
-  </div>
-
-  <div class="timeline-web-points">
-    <article>
-      <span class="timeline-point-icon">◷</span>
-      <div>
-        <strong>See your day</strong>
-        <p>Hourly cards turn your activity into a clear visual history instead of a long raw log.</p>
+    <section class="overview" id="overview" aria-labelledby="overview-h">
+      <div class="section-head">
+        <div class="eyebrow">Overview</div>
+        <h2 id="overview-h">Pick a feature.</h2>
+        <p>Each one has its own section below, with a full-size screenshot that follows your light or dark setting.</p>
       </div>
-    </article>
-
-    <article>
-      <span class="timeline-point-icon">▥</span>
-      <div>
-        <strong>Understand your time</strong>
-        <p>See when you were active, what you were using, and how your time was distributed.</p>
-      </div>
-    </article>
-
-    <article>
-      <span class="timeline-point-icon">✦</span>
-      <div>
-        <strong>Ask SOBA</strong>
-        <p>Ask natural questions about previous days, apps you opened, or something you remember seeing.</p>
-      </div>
-    </article>
-
-    <article>
-      <span class="timeline-point-icon">↗</span>
-      <div>
-        <strong>Return to context</strong>
-        <p>Use the timeline and activity details together to understand what happened and pick up where you left off.</p>
-      </div>
-    </article>
-  </div>
-
-  <div class="timeline-web-note">
-    <strong>Your day, remembered.</strong>
-    <span>Without keeping a manual log.</span>
-  </div>
-</section>
-
-
-<section class="section" id="workspaces">
-      <div class="section-heading">
-        <div class="eyebrow">Workspaces</div>
-        <h2>Collect related items into one place.</h2>
-        <p>
-          Create a Workspace for a trip, project, or topic. Drag files, screenshots, and notes
-          into it while you work. Resume collecting later, finish when you’re done, and keep
-          everything together without cluttering your shelf.
-        </p>
-      </div>
-
-      <div class="workspace-demo">
-<img src="assets/workspaces-dark-new.jpg" data-dark-src="assets/workspaces-dark-new.jpg" data-light-src="assets/workspaces-light-new.jpg" alt="SOBA Workspaces with per-workspace iCloud controls and item actions" class="workspace-collecting-image">
-      </div>
+      <div class="cards"><a class="card" href="#screen-edge"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/><path d="m9 12-3 0m0 0 2-2m-2 2 2 2"/></svg></span><span class="card-num">01</span><h3>Screen Edge</h3><p>Drag to the screen edge to catch anything.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#add-to-workspace"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 12v5M9.5 14.5h5"/></svg></span><span class="card-num">02</span><h3>Add to Workspace</h3><p>Right-click in Finder or Safari to file things away.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#quick-capture"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg></span><span class="card-num">03</span><h3>Quick Capture</h3><p>Type, paste or drop. SOBA recognizes the rest.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#custom-commands"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m14 8-4 8"/></svg></span><span class="card-num">04</span><h3>Custom Commands</h3><p>Chain actions behind your own /command.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#drop"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 4v10m0 0-3.5-3.5M12 14l3.5-3.5"/></svg></span><span class="card-num">05</span><h3>Drop</h3><p>A temporary shelf with previews and one-click actions.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#later"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><span class="card-num">06</span><h3>Later</h3><p>Schedule items to resurface when you&#x27;re ready.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#pinned"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3Z"/><path d="M12 13v7"/></svg></span><span class="card-num">07</span><h3>Pinned</h3><p>Keep your most-used items one click away.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#clipboard"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2"/><path d="M9 10h6M9 14h6"/></svg></span><span class="card-num">08</span><h3>Clipboard</h3><p>A searchable history of everything you copy.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#workspaces"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span><span class="card-num">09</span><h3>Workspaces</h3><p>One home for each trip, project or idea.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#timeline"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h12"/><circle cx="18" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg></span><span class="card-num">10</span><h3>Timeline</h3><p>A visual history of your day on the Mac.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#ask-soba"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/><path d="m18 15 .7 1.8 1.8.7-1.8.7L18 20l-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span><span class="card-num">11</span><h3>Ask SOBA</h3><p>Plain-language questions about your own activity.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a><a class="card" href="#menu-bar"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M7 13h10M7 17h6"/></svg></span><span class="card-num">12</span><h3>Menu Bar</h3><p>Live counts and shortcuts from any app.</p><span class="card-go">View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a></div>
     </section>
 
-    
-    <section class="section clipboard-section" id="clipboard">
-      <div class="section-heading">
-        <div class="eyebrow">Clipboard</div>
-        <h2>Everything you copy, ready when you need it.</h2>
-        <p>SOBA keeps a history of what you copy on your Mac, with the newest clips always at the top. Browse through your clipboard history to find something you copied earlier, edit text before using it again, pin important clips, and take useful actions—all without interrupting your workflow.</p>
+    <div class="tour">
+    <div class="rail-wrap" id="rail-wrap">
+      <nav class="rail" aria-label="Features"><a href="#screen-edge" data-spy="screen-edge" title="Screen Edge"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/><path d="m9 12-3 0m0 0 2-2m-2 2 2 2"/></svg><span>Screen Edge</span></a><a href="#add-to-workspace" data-spy="add-to-workspace" title="Add to Workspace"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 12v5M9.5 14.5h5"/></svg><span>Add to Workspace</span></a><a href="#quick-capture" data-spy="quick-capture" title="Quick Capture"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg><span>Quick Capture</span></a><a href="#custom-commands" data-spy="custom-commands" title="Custom Commands"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m14 8-4 8"/></svg><span>Custom Commands</span></a><a href="#drop" data-spy="drop" title="Drop"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 4v10m0 0-3.5-3.5M12 14l3.5-3.5"/></svg><span>Drop</span></a><a href="#later" data-spy="later" title="Later"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><span>Later</span></a><a href="#pinned" data-spy="pinned" title="Pinned"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3Z"/><path d="M12 13v7"/></svg><span>Pinned</span></a><a href="#clipboard" data-spy="clipboard" title="Clipboard"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2"/><path d="M9 10h6M9 14h6"/></svg><span>Clipboard</span></a><a href="#workspaces" data-spy="workspaces" title="Workspaces"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg><span>Workspaces</span></a><a href="#timeline" data-spy="timeline" title="Timeline"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h12"/><circle cx="18" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg><span>Timeline</span></a><a href="#ask-soba" data-spy="ask-soba" title="Ask SOBA"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/><path d="m18 15 .7 1.8 1.8.7-1.8.7L18 20l-.7-1.8-1.8-.7 1.8-.7Z"/></svg><span>Ask SOBA</span></a><a href="#menu-bar" data-spy="menu-bar" title="Menu Bar"><svg class="rail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M7 13h10M7 17h6"/></svg><span>Menu Bar</span></a></nav>
+    </div>
+
+    <div class="features">
+    <section class="feature" id="screen-edge" aria-labelledby="screen-edge-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/><path d="m9 12-3 0m0 0 2-2m-2 2 2 2"/></svg></span><span class="eyebrow">01 &middot; Screen Edge</span></div>
+        <h2 id="screen-edge-h">Drop files at the edge. SOBA takes it from there.</h2>
+        <p class="lede">Drag a file, image or snippet of text to the edge of your screen and SOBA catches it, so you never have to stop and switch windows to put something down.</p>
       </div>
-      <div class="clipboard-feature">
-        <img
-          src="assets/clipboard-dark-new.jpg"
-          data-dark-src="assets/clipboard-dark-new.jpg"
-          data-light-src="assets/clipboard-light-new.jpg"
-          alt="SOBA Clipboard History with Edit Text, Pin, and clipboard Actions"
-          class="workspace-collecting-image clipboard-feature-image">
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="screen-edge" aria-label="Enlarge screenshot: Screen Edge">
+          <img class="shot-img shot-dark" src="assets/dark/screen-edge.webp" width="2880" height="1880" loading="lazy" alt="SOBA&#x27;s screen edge shelf in two states: a quick drop with five items, and a workspace collecting files for Lisbon Trip (dark mode)"><img class="shot-img shot-light" src="assets/light/screen-edge.webp" width="2880" height="1880" loading="lazy" alt="SOBA&#x27;s screen edge shelf in two states: a quick drop with five items, and a workspace collecting files for Lisbon Trip (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Two smart modes</strong><p>With no Workspace active, files land in your quick Drop shelf. With a Workspace collecting, they go straight into it, and you can watch the count climb.</p></li><li><strong>Always ready</strong><p>The edge is there in every app and every Space, so dropping something is one gesture, not a detour.</p></li><li><strong>You choose the edge</strong><p>Not happy with where it appears? Change which edge SOBA lives on in Settings.</p></li></ul>
+      <nav class="pn-row" aria-label="Screen Edge navigation"><span></span><a class="pn pn-next" href="#add-to-workspace"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Add to Workspace</span></a></nav>
+    </section>
+    <section class="feature" id="add-to-workspace" aria-labelledby="add-to-workspace-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 12v5M9.5 14.5h5"/></svg></span><span class="eyebrow">02 &middot; Add to Workspace</span></div>
+        <h2 id="add-to-workspace-h">Add to a workspace from anywhere.</h2>
+        <p class="lede">You don&#x27;t need to open SOBA first. Right-click a file in Finder or select text in Safari, choose Add to SOBA Workspace, and pick where it belongs.</p>
       </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="add-to-workspace" aria-label="Enlarge screenshot: Add to Workspace">
+          <img class="shot-img shot-dark" src="assets/dark/add-to-workspace.webp" width="2880" height="1880" loading="lazy" alt="Right-clicking a file in Finder and selected text in Safari, leading to the Add to SOBA Workspace chooser (dark mode)"><img class="shot-img shot-light" src="assets/light/add-to-workspace.webp" width="2880" height="1880" loading="lazy" alt="Right-clicking a file in Finder and selected text in Safari, leading to the Add to SOBA Workspace chooser (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Files and folders</strong><p>Right-click anything in Finder and send it to a Workspace through the Services menu.</p></li><li><strong>Selected text</strong><p>Highlight a passage in Safari, right-click and add it. SOBA keeps the text as a note.</p></li><li><strong>Copy or reference</strong><p>Choose whether SOBA keeps its own independent copy, or simply references the original file where it is.</p></li></ul>
+      <nav class="pn-row" aria-label="Add to Workspace navigation"><a class="pn pn-prev" href="#screen-edge"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Screen Edge</span></a><a class="pn pn-next" href="#quick-capture"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Quick Capture</span></a></nav>
+    </section>
+    <section class="feature" id="quick-capture" aria-labelledby="quick-capture-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13" r="3"/></svg></span><span class="eyebrow">03 &middot; Quick Capture</span></div>
+        <h2 id="quick-capture-h">Capture anything. Do more with it.</h2>
+        <p class="lede">Press the shortcut, then type, paste or drop. SOBA recognizes what you gave it and offers the actions that make sense for that kind of content.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="quick-capture" aria-label="Enlarge screenshot: Quick Capture">
+          <img class="shot-img shot-dark" src="assets/dark/quick-capture.webp" width="2880" height="1880" loading="lazy" alt="Quick Capture recognizing an address, a phone number, a calculation and a tracking number, with a carrier picker (dark mode)"><img class="shot-img shot-light" src="assets/light/quick-capture.webp" width="2880" height="1880" loading="lazy" alt="Quick Capture recognizing an address, a phone number, a calculation and a tracking number, with a carrier picker (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Smart recognition</strong><p>Addresses, phone numbers, math and tracking codes are detected automatically and come with fitting actions.</p></li><li><strong>Asks when unsure</strong><p>If a tracking number could belong to more than one carrier, SOBA asks you to pick instead of guessing.</p></li><li><strong>Type / for tools</strong><p>Start with a slash to reach formatting, encoding, counting and sorting tools without leaving the field.</p></li></ul>
+      <nav class="pn-row" aria-label="Quick Capture navigation"><a class="pn pn-prev" href="#add-to-workspace"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Add to Workspace</span></a><a class="pn pn-next" href="#custom-commands"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Custom Commands</span></a></nav>
+    </section>
+    <section class="feature" id="custom-commands" aria-labelledby="custom-commands-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m14 8-4 8"/></svg></span><span class="eyebrow">04 &middot; New in SOBA</span></div>
+        <h2 id="custom-commands-h">Custom Commands with powerful actions.</h2>
+        <p class="lede">Create your own /commands and chain several steps behind a single word. Open your morning apps, kick off a routine, and keep your hands on the keyboard.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="custom-commands" aria-label="Enlarge screenshot: Custom Commands">
+          <img class="shot-img shot-dark" src="assets/dark/custom-commands.webp" width="2880" height="1880" loading="lazy" alt="The New Custom Command editor with a /morning command that launches three applications (dark mode)"><img class="shot-img shot-light" src="assets/light/custom-commands.webp" width="2880" height="1880" loading="lazy" alt="The New Custom Command editor with a /morning command that launches three applications (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Create commands</strong><p>Name a /command, add a short description, and it shows up alongside the built-in tools.</p></li><li><strong>Chain actions</strong><p>Launch apps and run steps in the exact order you choose, and reorder them whenever you like.</p></li><li><strong>Test before saving</strong><p>Try the command out first so you know it works before it becomes part of your routine.</p></li></ul>
+      <nav class="pn-row" aria-label="Custom Commands navigation"><a class="pn pn-prev" href="#quick-capture"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Quick Capture</span></a><a class="pn pn-next" href="#drop"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Drop</span></a></nav>
+    </section>
+    <section class="feature" id="drop" aria-labelledby="drop-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 4v10m0 0-3.5-3.5M12 14l3.5-3.5"/></svg></span><span class="eyebrow">05 &middot; Drop</span></div>
+        <h2 id="drop-h">Drop it. Find it later.</h2>
+        <p class="lede">Drop is a quick landing spot for files, images and text. Park something while you move between folders, apps or Spaces, then pull it back out when you need it.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="drop" aria-label="Enlarge screenshot: Drop">
+          <img class="shot-img shot-dark" src="assets/dark/drop.webp" width="2880" height="1880" loading="lazy" alt="The Drop shelf listing temporary items, with a source code file previewed on the right (dark mode)"><img class="shot-img shot-light" src="assets/light/drop.webp" width="2880" height="1880" loading="lazy" alt="The Drop shelf listing temporary items, with a source code file previewed on the right (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Drop anything</strong><p>Files, text, images and links all work, and everything is listed newest first.</p></li><li><strong>Instant preview</strong><p>Select an item to read or look at its contents without opening another app.</p></li><li><strong>Quick actions</strong><p>Copy, summarize, pin, schedule for later or share, right from the detail pane.</p></li></ul>
+      <nav class="pn-row" aria-label="Drop navigation"><a class="pn pn-prev" href="#custom-commands"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Custom Commands</span></a><a class="pn pn-next" href="#later"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Later</span></a></nav>
+    </section>
+    <section class="feature" id="later" aria-labelledby="later-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><span class="eyebrow">06 &middot; Later</span></div>
+        <h2 id="later-h">Save it for later.</h2>
+        <p class="lede">Not ready to deal with something yet? Send it to Later and SOBA brings it back at the right moment, without turning it into another to-do list.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="later" aria-label="Enlarge screenshot: Later">
+          <img class="shot-img shot-dark" src="assets/dark/later.webp" width="2880" height="1880" loading="lazy" alt="The Later list grouped by day, with a note about preparing slides selected and its due date shown (dark mode)"><img class="shot-img shot-light" src="assets/light/later.webp" width="2880" height="1880" loading="lazy" alt="The Later list grouped by day, with a note about preparing slides selected and its due date shown (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Pick a time</strong><p>Resurface an item tonight, tomorrow, this weekend or at a time you choose.</p></li><li><strong>Grouped by day</strong><p>Upcoming items are laid out by date, so you can see at a glance what&#x27;s coming up.</p></li><li><strong>Put back anytime</strong><p>Changed your mind? Reschedule with Later Again or move it back out of the queue.</p></li></ul>
+      <nav class="pn-row" aria-label="Later navigation"><a class="pn pn-prev" href="#drop"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Drop</span></a><a class="pn pn-next" href="#pinned"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Pinned</span></a></nav>
+    </section>
+    <section class="feature" id="pinned" aria-labelledby="pinned-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3Z"/><path d="M12 13v7"/></svg></span><span class="eyebrow">07 &middot; Pinned</span></div>
+        <h2 id="pinned-h">Keep what matters pinned.</h2>
+        <p class="lede">Pin the clips, files and notes you reach for again and again, so they stay within reach instead of sinking to the bottom of a long list.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="pinned" aria-label="Enlarge screenshot: Pinned">
+          <img class="shot-img shot-dark" src="assets/dark/pinned.webp" width="2880" height="1880" loading="lazy" alt="The Pinned list showing ten pinned notes, with a release checklist open in the detail pane (dark mode)"><img class="shot-img shot-light" src="assets/light/pinned.webp" width="2880" height="1880" loading="lazy" alt="The Pinned list showing ten pinned notes, with a release checklist open in the detail pane (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Always within reach</strong><p>Pinned items never get buried by newer content.</p></li><li><strong>Hide sensitive items</strong><p>Mask the content of anything private so it stays out of sight on screen.</p></li><li><strong>Instantly searchable</strong><p>Find any pin with a quick search, even in a long list.</p></li></ul>
+      <nav class="pn-row" aria-label="Pinned navigation"><a class="pn pn-prev" href="#later"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Later</span></a><a class="pn pn-next" href="#clipboard"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Clipboard</span></a></nav>
+    </section>
+    <section class="feature" id="clipboard" aria-labelledby="clipboard-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M9 5V3h6v2"/><path d="M9 10h6M9 14h6"/></svg></span><span class="eyebrow">08 &middot; Clipboard</span></div>
+        <h2 id="clipboard-h">Your clipboard, but actually useful.</h2>
+        <p class="lede">SOBA keeps a history of everything you copy, with the newest clips on top. Go back to something from earlier, tidy it up, and use it again.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="clipboard" aria-label="Enlarge screenshot: Clipboard">
+          <img class="shot-img shot-dark" src="assets/dark/clipboard.webp" width="2880" height="1880" loading="lazy" alt="Clipboard history with a project meeting note open and Copy, Edit Text, Summarize and Pin actions (dark mode)"><img class="shot-img shot-light" src="assets/light/clipboard.webp" width="2880" height="1880" loading="lazy" alt="Clipboard history with a project meeting note open and Copy, Edit Text, Summarize and Pin actions (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Clipboard history</strong><p>Everything you copy is collected automatically, so nothing is lost when you copy something new.</p></li><li><strong>Edit when needed</strong><p>Fix up copied text before you paste it again, without a trip to another app.</p></li><li><strong>Pin what matters</strong><p>Keep important clips from getting buried, and take useful actions like Summarize right in place.</p></li></ul>
+      <nav class="pn-row" aria-label="Clipboard navigation"><a class="pn pn-prev" href="#pinned"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Pinned</span></a><a class="pn pn-next" href="#workspaces"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Workspaces</span></a></nav>
+    </section>
+    <section class="feature" id="workspaces" aria-labelledby="workspaces-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span><span class="eyebrow">09 &middot; Workspaces</span></div>
+        <h2 id="workspaces-h">Collect related items together.</h2>
+        <p class="lede">Group files, links and notes by trip, project or idea. Each Workspace keeps everything about one thing in a single place.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="workspaces" aria-label="Enlarge screenshot: Workspaces">
+          <img class="shot-img shot-dark" src="assets/dark/workspaces.webp" width="2880" height="1880" loading="lazy" alt="Workspaces shown as cards and as a list, with the Lisbon Trip workspace opened to show its links, notes and a PDF (dark mode)"><img class="shot-img shot-light" src="assets/light/workspaces.webp" width="2880" height="1880" loading="lazy" alt="Workspaces shown as cards and as a list, with the Lisbon Trip workspace opened to show its links, notes and a PDF (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Organize your way</strong><p>Browse Workspaces as cards or as a list, then open one to see all the details.</p></li><li><strong>Auto collect</strong><p>Drag items to the screen edge while a Workspace is collecting and they&#x27;re added for you.</p></li><li><strong>Sync to iCloud</strong><p>Choose what&#x27;s available on your other Macs, and keep everything else local.</p></li></ul>
+      <nav class="pn-row" aria-label="Workspaces navigation"><a class="pn pn-prev" href="#clipboard"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Clipboard</span></a><a class="pn pn-next" href="#timeline"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Timeline</span></a></nav>
+    </section>
+    <section class="feature" id="timeline" aria-labelledby="timeline-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h12"/><circle cx="18" cy="6" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg></span><span class="eyebrow">10 &middot; Timeline</span></div>
+        <h2 id="timeline-h">Remember what you worked on.</h2>
+        <p class="lede">See your day as it happened: the apps, documents and websites behind your work, grouped into hourly blocks you can open and revisit.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="timeline" aria-label="Enlarge screenshot: Timeline">
+          <img class="shot-img shot-dark" src="assets/dark/timeline.webp" width="2880" height="1880" loading="lazy" alt="The Timeline with hourly activity blocks, an Ask SOBA panel and a Time Spent summary (dark mode)"><img class="shot-img shot-light" src="assets/light/timeline.webp" width="2880" height="1880" loading="lazy" alt="The Timeline with hourly activity blocks, an Ask SOBA panel and a Time Spent summary (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>See your day</strong><p>A timeline of your activity across apps, documents and websites.</p></li><li><strong>Understand your time</strong><p>The Summary panel shows how your day split across communication, browsing, design and more.</p></li><li><strong>Return to context</strong><p>Open any time block to get back to the files, links and items you were working with.</p></li></ul>
+      <nav class="pn-row" aria-label="Timeline navigation"><a class="pn pn-prev" href="#workspaces"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Workspaces</span></a><a class="pn pn-next" href="#ask-soba"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Ask SOBA</span></a></nav>
+    </section>
+    <section class="feature" id="ask-soba" aria-labelledby="ask-soba-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/><path d="m18 15 .7 1.8 1.8.7-1.8.7L18 20l-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span><span class="eyebrow">11 &middot; Ask SOBA</span></div>
+        <h2 id="ask-soba-h">Ask SOBA anything.</h2>
+        <p class="lede">Skip the filters and just ask. SOBA answers questions about your activity in plain language, using what it already knows about your day.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="ask-soba" aria-label="Enlarge screenshot: Ask SOBA">
+          <img class="shot-img shot-dark" src="assets/dark/ask-soba.webp" width="2880" height="1880" loading="lazy" alt="The Ask SOBA panel with suggested questions about time spent and recent activity (dark mode)"><img class="shot-img shot-light" src="assets/light/ask-soba.webp" width="2880" height="1880" loading="lazy" alt="The Ask SOBA panel with suggested questions about time spent and recent activity (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Natural questions</strong><p>Type it the way you&#x27;d say it. No filters or special syntax needed.</p></li><li><strong>Time aware</strong><p>It understands days, weeks and apps, so “last Thursday” means exactly that.</p></li><li><strong>Grounded in your day</strong><p>Answers come from your own recorded activity, not guesses.</p></li></ul>
+      <nav class="pn-row" aria-label="Ask SOBA navigation"><a class="pn pn-prev" href="#timeline"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Timeline</span></a><a class="pn pn-next" href="#menu-bar"><span class="pn-dir">Next &rarr;</span><span class="pn-name">Menu Bar</span></a></nav>
+    </section>
+    <section class="feature" id="menu-bar" aria-labelledby="menu-bar-h">
+      <div class="feature-head">
+        <div class="feature-kicker"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M7 13h10M7 17h6"/></svg></span><span class="eyebrow">12 &middot; Menu Bar</span></div>
+        <h2 id="menu-bar-h">Everything, one click away.</h2>
+        <p class="lede">SOBA lives in your menu bar with live counts for Drop, Later, Pinned and more, so you always know what&#x27;s waiting for you.</p>
+      </div>
+      <figure class="shot">
+        <button class="shot-btn" type="button" data-zoom="menu-bar" aria-label="Enlarge screenshot: Menu Bar">
+          <img class="shot-img shot-dark" src="assets/dark/menu-bar.webp" width="2880" height="1880" loading="lazy" alt="The SOBA menu bar menu showing counts for Drop, Later, Pinned, Shared, Workspaces and Clipboard (dark mode)"><img class="shot-img shot-light" src="assets/light/menu-bar.webp" width="2880" height="1880" loading="lazy" alt="The SOBA menu bar menu showing counts for Drop, Later, Pinned, Shared, Workspaces and Clipboard (light mode)">
+          <span class="zoom-hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Click to enlarge</span>
+        </button>
+      </figure>
+      <ul class="points"><li><strong>Always available</strong><p>One click from any app, whatever you&#x27;re doing.</p></li><li><strong>Live counts</strong><p>See at a glance how many items are waiting in each area.</p></li><li><strong>Settings and help</strong><p>Health Check, Help and Settings are all in the same menu.</p></li></ul>
+      <nav class="pn-row" aria-label="Menu Bar navigation"><a class="pn pn-prev" href="#ask-soba"><span class="pn-dir">&larr; Previous</span><span class="pn-name">Ask SOBA</span></a><a class="pn pn-next" href="#top"><span class="pn-dir">Back to top &uarr;</span><span class="pn-name">Overview</span></a></nav>
+    </section>
+    </div>
+    </div>
+
+    <section class="daily" id="daily" aria-labelledby="daily-h">
+      <div class="section-head">
+        <div class="eyebrow">Built for daily use</div>
+        <h2 id="daily-h">Fast when you want it.<br>Quiet when you don&rsquo;t.</h2>
+        <p>The small details that make a utility feel native.</p>
+      </div>
+      <div class="cards cards-4"><article class="card card-static"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></span><div class="eyebrow card-eyebrow">Keyboard-first</div><h3>Navigate without touching the mouse.</h3><p>Use the arrow keys to move through the shelf, Quick Capture and Actions. Press Enter to open an item or run its default action.</p></article><article class="card card-static"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><div class="eyebrow card-eyebrow">First-run tour</div><h3>Discover SOBA in a minute.</h3><p>A short guided tour covers Drop, Later, Pin, Share, Quick Capture, the screen edge and Actions without overwhelming you.</p></article><article class="card card-static"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H15a4.5 4.5 0 0 1 0 9h-3"/></svg></span><div class="eyebrow card-eyebrow">Safe by default</div><h3>Changed your mind? Undo it.</h3><p>Clear the shelf, remove a pin or dismiss a Later item with confidence. SOBA gives you a temporary Undo for reversible cleanup.</p></article><article class="card card-static"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.5a4.25 4.25 0 0 1 0 8.5Z"/></svg></span><div class="eyebrow card-eyebrow">Optional iCloud sync</div><h3>Choose what goes to iCloud.</h3><p>Pick individual Workspace items to make available on your Macs through iCloud, and keep everything else local.</p></article><article class="card card-static"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6Z"/></svg></span><div class="eyebrow card-eyebrow">Quick Tools</div><h3>Everyday utilities, close at hand.</h3><p>Format JSON, transform text, encode data, generate UUIDs, check ports and use cURL helpers right from Quick Capture.</p></article><article class="card card-static"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0-3.5 3.5M12 4l3.5 3.5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span><div class="eyebrow card-eyebrow">Workspace export</div><h3>Take your Workspace with you.</h3><p>Export one Workspace, or all of them, as a folder structure, Markdown or JSON.</p></article><article class="card card-static"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></span><div class="eyebrow card-eyebrow">Focus-aware</div><h3>Knows when not to interrupt.</h3><p>During an active Focus, SOBA can hold back resurfacing cards and click sounds so your flow stays quiet.</p></article><article class="card card-static"><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><div class="eyebrow card-eyebrow">Fuzzy shelf search</div><h3>Find it from just a fragment.</h3><p>Search across shelf items with partial words and imperfect matches, so a bigger shelf stays quick to navigate.</p></article></div>
     </section>
 
-<section class="section quicktools-section" id="quicktools">
-  <div class="section-heading">
-    <div class="eyebrow">Quick Tools</div>
-    <h2>Quick Capture with powerful tools.</h2>
-    <p>Press your Quick Capture shortcut, type “/”, and choose a command to format, transform, or analyze content without leaving your flow. Work with JSON, Base64, text casing, sorting, Markdown tables, colors, and more.</p>
-  </div>
-  <div class="quicktools-feature">
-    <img src="assets/quicktools-dark.jpg" data-dark-src="assets/quicktools-dark.jpg" data-light-src="assets/quicktools-light.jpg" alt="SOBA Quick Capture slash commands and Quick Tools in action" class="workspace-collecting-image quicktools-feature-image">
-  </div>
-</section>
-
-<section class="section more-section" id="more">
-  <div class="more-intro">
-    <div class="eyebrow">Built for daily use</div>
-    <h2>Fast when you want it.<br>Quiet when you don’t.</h2>
-    <p>SOBA now adds the small platform details that make a utility feel native: full keyboard control, guided onboarding, Undo, selective Workspace iCloud controls, Quick Tools, Focus awareness, and fuzzy search across your shelf.</p>
-  </div>
-
-  <div class="more-grid">
-    <article class="more-card">
-      <div class="more-icon">⌨</div>
-      <div class="eyebrow">Keyboard-first</div>
-      <h3>Navigate without touching the mouse.</h3>
-      <p>Use arrow keys to move through the shelf, Quick Capture, and Actions. Press Enter to open the selected item or fire its default action.</p>
-      <div class="key-demo"><kbd>↑</kbd><kbd>↓</kbd><kbd>Enter</kbd></div>
-    </article>
-
-    <article class="more-card">
-      <div class="more-icon">◎</div>
-      <div class="eyebrow">First-run tour</div>
-      <h3>Discover SOBA in a minute.</h3>
-      <p>A short guided tour introduces Drop, Later, Pin, Share, Quick Capture, screen-edge activation, and contextual Actions without overwhelming first-time users.</p>
-      <div class="tour-dots"><b></b><i></i><i></i></div>
-    </article>
-
-    <article class="more-card">
-      <div class="more-icon">↶</div>
-      <div class="eyebrow">Safe by default</div>
-      <h3>Changed your mind? Undo it.</h3>
-      <p>Clear the shelf, remove a pin, or dismiss a Later item with confidence. SOBA gives you a temporary Undo action for reversible cleanup.</p>
-      <div class="undo-demo"><span>Removed from SOBA</span><strong>Undo</strong></div>
-    </article>
-
-    <article class="more-card">
-      <div class="more-icon">☁</div>
-      <div class="eyebrow">Optional iCloud sync</div>
-      <h3>Choose what goes to iCloud.</h3>
-      <p>Choose individual Workspace items to make available on your Macs through iCloud. Keep other Workspace items local.</p>
-      <div class="cloud-demo"><strong>MacBook</strong><i></i><b>iCloud</b><i></i><strong>Mac</strong></div>
-    </article>
-
-    <article class="more-card"><div class="more-icon">⚡</div><div class="eyebrow">Quick Tools</div><h3>Everyday utilities, close at hand.</h3><p>Format JSON, transform text, encode data, and use handy developer commands directly from Quick Capture. <a href="#quicktools">Explore Quick Tools →</a></p></article>
-    <article class="more-card"><div class="more-icon">▤</div><div class="eyebrow">Workspace export</div><h3>Take your Workspace with you.</h3><p>Export one Workspace or all Workspaces as a folder structure, Markdown, or JSON.</p></article>
-    <article class="more-card">
-      <div class="more-icon">◐</div>
-      <div class="eyebrow">Focus-aware</div>
-      <h3>SOBA knows when not to interrupt.</h3>
-      <p>During an active Focus session, SOBA can suppress resurfacing cards and click sounds so your workflow stays quiet.</p>
-      <div class="focus-demo">Focus active · SOBA quiet</div>
-    </article>
-
-    <article class="more-card">
-      <div class="more-icon">⌕</div>
-      <div class="eyebrow">Fuzzy shelf search</div>
-      <h3>Find it even if you only remember part of it.</h3>
-      <p>Search across shelf items with partial words and imperfect matches, so a larger shelf stays fast to navigate.</p>
-      <div class="search-demo"><span>⌕ &nbsp; arch rev</span><small>Architecture Review Skill</small></div>
-    </article>
-  </div>
-</section>
-
-
-<section class="section mini-faq">
-      <div class="section-heading compact">
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <div class="section-head">
         <div class="eyebrow">Quick answers</div>
-        <h2>Simple on purpose.</h2>
+        <h2 id="faq-h">Simple on purpose.</h2>
         <p>Everything you need to start using SOBA in a few seconds.</p>
       </div>
-
-      <div class="faq-grid">
-        <details>
-          <summary>How do I open SOBA quickly?</summary>
-          <p>Press <code>⌥ S</code> from anywhere on your Mac to open Quick Capture. You can type, paste, or drop something and SOBA will show the most useful actions.</p>
-        </details>
-
-        <details>
-          <summary>What can I put in SOBA?</summary>
-          <p>You can work with files, folders, URLs, text, screenshots, images, clipboard content, JSON, paths, and other everyday content.</p>
-        </details>
-
-        <details>
-          <summary>What is Drop?</summary>
-          <p>Drop is a temporary shelf. Put something there while you move to another Finder folder, app, Space, or screen, then drag it back out when you need it.</p>
-        </details>
-
-        <details>
-          <summary>What is Later?</summary>
-          <p>Later brings something back when you are ready for it. Choose tonight, tomorrow, this weekend, next week, or another time without turning it into a complicated task.</p>
-        </details>
-
-        <details>
-          <summary>What is Pin?</summary>
-          <p>Pin keeps a screenshot, image, note, or reference visible above your work so you do not have to keep switching windows.</p>
-        </details>
-
-        <details>
-          <summary>How does Share work?</summary>
-          <p>Share lets you quickly send files, URLs, or text to a trusted device. SOBA is designed to favor direct, local-first sharing where possible.</p>
-        </details>
-
-        <details>
-          <summary>What are Actions?</summary>
-          <p>Actions change depending on what you give SOBA. A URL can offer Open or Clean URL, JSON can offer Format or Validate, an image can offer Resize or Convert, and a project folder can offer Terminal or IDE actions.</p>
-        </details>
-
-        <details>
-          <summary>Does SOBA require an account?</summary>
-          <p>No. SOBA is designed to work locally on your Mac without requiring an account for its core experience.</p>
-        </details>
-      </div>
-    </section>
-  <!--
-
-<section class="section download-section" id="download">
-      <div class="download-card">
-        <div class="download-art">
-          <img src="assets/soba-brand.png" alt="SOBA app icon and wordmark" />
-        </div>
-        <div class="download-copy">
-          <div class="eyebrow">Direct download</div>
-          <h2>Get SOBA for macOS.</h2>
-          <p>
-            Download the notarized SOBA installer and drag SOBA into your Applications folder.
-          </p>
-
-          <div class="download-actions">
-            <a href="https://apps.apple.com/us/app/soba-quick-capture-actions/id6801710759?mt=12&itscg=30200&itsct=apps_box_badge&mttnsubad=6801710759" style="display: inline-block;">
-<img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1787011200" alt="Download on the App Store" style="width: 244px; height: 82px; vertical-align: middle; object-fit: contain;" />
-</a>
-          </div>
-
-          <div class="download-info">
-            <span>macOS</span>
-            <span>•</span>
-            <span>Apple silicon</span>
-            <span>•</span>
-            <span>Version <strong>1.6</strong></span>
-          </div>
-        </div>
-      </div>
+      <div class="faq-list"><details><summary>How do I open SOBA quickly?</summary><p>Press <code>&#8997; S</code> from anywhere on your Mac to open Quick Capture. Type, paste or drop something and SOBA shows the most useful actions.</p></details><details><summary>What can I put in SOBA?</summary><p>Files, folders, URLs, text, screenshots, images, clipboard content, JSON, paths and other everyday content.</p></details><details><summary>What is Drop?</summary><p>A temporary shelf. Put something there while you move to another folder, app, Space or screen, then drag it back out when you need it.</p></details><details><summary>What is Later?</summary><p>Later brings something back when you're ready for it. Choose tonight, tomorrow, this weekend, next week or another time, without turning it into a complicated task.</p></details><details><summary>What is Pin?</summary><p>Pin keeps a screenshot, image, note or reference visible above your work so you don't have to keep switching windows.</p></details><details><summary>How does Share work?</summary><p>Share lets you quickly send files, URLs or text to a trusted device. SOBA favors direct, local-first sharing where possible.</p></details><details><summary>What are Actions?</summary><p>Actions change with what you give SOBA. A URL can offer Open or Clean URL, JSON can offer Format or Validate, an image can offer Resize or Convert, and a project folder can offer Terminal or IDE actions.</p></details><details><summary>Does SOBA require an account?</summary><p>No. SOBA is designed to work locally on your Mac without an account for its core experience.</p></details></div>
     </section>
 
-
-<section class="section review-section" id="review-soba">
-  <div class="review-card">
-    <div class="eyebrow">Enjoying SOBA?</div>
-    <h2>Share your experience.</h2>
-    <p>Help other Mac users discover SOBA by leaving a quick review on Product Hunt.</p>
-    <a class="product-hunt-review-link"
-       href="https://www.producthunt.com/products/soba-always-within-reach/reviews/new?utm_source=badge-product_review&amp;utm_medium=badge&amp;utm_source=badge-soba&#0045;always&#0045;within&#0045;reach"
-       target="_blank" rel="noopener noreferrer">
-      <img class="product-hunt-review-badge no-lightbox"
-           src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1300827&amp;theme=light"
-           alt="Review SOBA — Always within reach on Product Hunt"
-           width="250" height="54">
-    </a>
-  </div>
-</section>
--->
-</main>
+    <section class="cta" aria-labelledby="cta-h">
+      <img src="assets/soba-brand.png" alt="" class="cta-icon" width="64" height="64">
+      <h2 id="cta-h">Ready when you are.</h2>
+      <p>SOBA is a native Mac app, local-first, with no account needed. Press <kbd>&#8997; S</kbd> from anywhere to open it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="coming-soon.html">Get SOBA</a>
+        <a class="btn btn-ghost" href="release-notes.html">See what&rsquo;s new</a>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#top">
-      <img src="assets/soba-brand.png" alt="" class="brand-icon" />
-      <span>SOBA</span>
-    </a>
-    <p>Always within reach.</p>
+    <a class="brand" href="#top"><img src="assets/soba-brand.png" alt="" class="brand-icon" width="34" height="34"><span class="brand-name">SOBA</span></a>
+    <p class="tagline">Always within reach.</p>
     <div class="footer-links">
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
@@ -479,173 +305,14 @@ addEventListener("DOMContentLoaded",()=>{const bs=document.querySelectorAll("[da
       <a href="release-notes.html">Release Notes</a>
       <a href="coming-soon.html">Download</a>
     </div>
-    <p class="copyright">© <span id="year"></span> SOBA. All rights reserved.</p>
+    <p class="copyright">&copy; <span id="year"></span> SOBA. All rights reserved.</p>
   </footer>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <img id="lb-img" alt="">
+  </dialog>
+
   <script src="script.js"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const button = document.querySelector(".theme-icon-toggle");
-  if (!button) return;
-  const root = document.documentElement;
-
-  function resolvedTheme() {
-    return root.getAttribute("data-theme")
-      || localStorage.getItem("theme")
-      || localStorage.getItem("soba-theme")
-      || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  }
-
-  function updateButton(theme) {
-    const next = theme === "dark" ? "light" : "dark";
-    button.setAttribute("aria-label", "Switch to " + next + " mode");
-    button.setAttribute("title", "Switch to " + next + " mode");
-  }
-
-  updateButton(resolvedTheme());
-
-  button.addEventListener("click", function () {
-    const next = resolvedTheme() === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-      localStorage.setItem("soba-theme", next);
-    } catch (_) {}
-    updateButton(next);
-  });
-});
-</script>
-
-
-  <div class="image-lightbox" id="image-lightbox" aria-hidden="true">
-    <button class="image-lightbox-close" type="button" aria-label="Close image">×</button>
-    <img class="image-lightbox-img" alt="" />
-  </div>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const lightbox = document.getElementById("image-lightbox");
-  if (!lightbox) return;
-
-  const lightboxImg = lightbox.querySelector(".image-lightbox-img");
-  const closeBtn = lightbox.querySelector(".image-lightbox-close");
-
-  const images = document.querySelectorAll(
-    "main img:not(.hero-icon):not(.brand-icon):not(.no-lightbox)"
-  );
-
-  images.forEach((img) => {
-    // Skip App Store badge and tiny/decorative images.
-    if (img.closest(".download-actions") || img.closest(".download-art")) return;
-
-    img.classList.add("lightbox-enabled");
-    img.setAttribute("tabindex", "0");
-    img.setAttribute("role", "button");
-    img.setAttribute("aria-label", (img.alt ? "View larger: " + img.alt : "View image larger"));
-
-    const open = () => {
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt || "";
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.classList.add("lightbox-open");
-      closeBtn.focus();
-    };
-
-    img.addEventListener("click", open);
-    img.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        open();
-      }
-    });
-  });
-
-  const close = () => {
-    lightbox.classList.remove("open");
-    lightbox.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("lightbox-open");
-    setTimeout(() => {
-      lightboxImg.removeAttribute("src");
-    }, 180);
-  };
-
-  closeBtn.addEventListener("click", close);
-
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) close();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox.classList.contains("open")) close();
-  });
-});
-</script>
-
-
-<script id="soba-theme-image-sync">
-(function () {
-  function syncSobaThemeImages() {
-    var theme = document.documentElement.getAttribute('data-theme');
-    if (!theme) {
-      theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light' : 'dark';
-    }
-    document.querySelectorAll('img[data-dark-src][data-light-src]').forEach(function(img) {
-      var src = theme === 'light' ? img.dataset.lightSrc : img.dataset.darkSrc;
-      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
-    });
-  }
-
-  syncSobaThemeImages();
-  document.addEventListener('DOMContentLoaded', syncSobaThemeImages);
-
-  new MutationObserver(syncSobaThemeImages).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme']
-  });
-})();
-</script>
-
-
-<script id="soba-mobile-nav">
-(function(){
-  const btn = document.querySelector('.mobile-menu-toggle');
-  const nav = document.querySelector('.site-header .nav-links');
-  if(!btn || !nav) return;
-
-  function closeMenu(){
-    nav.classList.remove('mobile-open');
-    btn.setAttribute('aria-expanded','false');
-    btn.setAttribute('aria-label','Open navigation');
-  }
-
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    const open = nav.classList.toggle('mobile-open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  });
-
-  nav.addEventListener('click', function(e){
-    if(e.target.closest('a')) closeMenu();
-  });
-
-  document.addEventListener('click', function(e){
-    if(!nav.contains(e.target) && !btn.contains(e.target)) closeMenu();
-  });
-
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closeMenu();
-  });
-
-  window.addEventListener('resize', function(){
-    if(window.innerWidth > 900) closeMenu();
-  });
-})();
-</script>
-
 </body>
 </html>
