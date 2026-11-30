@@ -32,7 +32,7 @@ assets/
 | Quick answers | FAQ |
 | Call to action | Links to Get SOBA and Release Notes |
 
-The 12 features, in order: Screen Edge, Add to Workspace, Quick Capture, Custom Commands, Drop, Later, Pinned, Clipboard, Workspaces, Timeline, Ask SOBA, Menu Bar.
+The 12 features, in order: Screen Edge, Add to Workspace, Quick Capture, Custom Commands, Drop, Later, Pinned, Clipboard, Workspaces, Workspace Lock, Timeline, Menu Bar.
 
 ## Light and dark mode
 
@@ -43,7 +43,7 @@ The 12 features, in order: Screen Edge, Add to Workspace, Quick Capture, Custom 
 ## Screenshots
 
 - Every screenshot is **2880 x 1880**, exported as WebP (about 200 KB each).
-- Filenames are the same in `assets/dark/` and `assets/light/`: `screen-edge`, `add-to-workspace`, `quick-capture`, `custom-commands`, `drop`, `later`, `pinned`, `clipboard`, `workspaces`, `timeline`, `ask-soba`, `menu-bar`.
+- Filenames are the same in `assets/dark/` and `assets/light/`: `screen-edge`, `add-to-workspace`, `quick-capture`, `custom-commands`, `drop`, `later`, `pinned`, `clipboard`, `workspaces`, `workspace-lock`, `timeline`, `menu-bar`.
 
 ### Replace a screenshot
 
