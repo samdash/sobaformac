@@ -159,4 +159,42 @@
       none.hidden = shown !== 0;
     });
   }
+  // Page-edge navigation, shared by all pages.
+  var jumps = document.createElement("nav");
+  jumps.className = "page-jumps";
+  jumps.setAttribute("aria-label", "Page scrolling");
+  function jumpButton(label, path, bottom) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.hidden = true;
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
+    button.addEventListener("click", function () {
+      window.scrollTo({ top: bottom ? root.scrollHeight : 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    });
+    jumps.appendChild(button);
+    return button;
+  }
+  var up = jumpButton("Back to top", "M12 19V5m-7 7 7-7 7 7", false);
+  var down = jumpButton("Go to bottom", "M12 5v14m-7-7 7 7 7-7", true);
+  document.body.appendChild(jumps);
+  var jumpFrame = 0;
+  function syncJumps() {
+    jumpFrame = 0;
+    var range = Math.max(0, root.scrollHeight - root.clientHeight);
+    var y = window.scrollY;
+    up.hidden = range < 160 || y <= 8;
+    down.hidden = range < 160 || y >= range - 8;
+  }
+  function queueJumps() {
+    if (!jumpFrame) jumpFrame = requestAnimationFrame(syncJumps);
+  }
+  window.addEventListener("scroll", queueJumps, { passive: true });
+  window.addEventListener("resize", queueJumps);
+  window.addEventListener("load", queueJumps);
+  window.addEventListener("pageshow", queueJumps);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(queueJumps).observe(document.body);
+  syncJumps();
 })();

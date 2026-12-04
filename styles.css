@@ -465,3 +465,13 @@ html[data-theme="dark"] .fp-head .badge-lg { color: #15171f; }
 @media (max-width: 1000px) { .faq-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 900px) { .faq-panel-body { grid-template-columns: 1fr; gap: 18px; padding: 26px 22px 24px; } .fp-head { padding-right: 34px; } }
 @media (max-width: 560px) { .faq-grid { grid-template-columns: 1fr; } }
+
+/* Compact page-edge controls, clear of the floating Get SOBA pill. */
+.page-jumps { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 59; display: flex; flex-direction: column; gap: 8px; }
+html.nav-hidden .page-jumps { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+.page-jumps button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--accent-ink); box-shadow: var(--shadow-sm); cursor: pointer; transition: background .2s, border-color .2s; }
+.page-jumps button[hidden] { display: none; }
+.page-jumps button:hover { background: var(--bg-2); border-color: var(--accent); }
+.page-jumps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page-jumps svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .page-jumps { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); } html.nav-hidden .page-jumps { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
