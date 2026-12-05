@@ -32,7 +32,7 @@ assets/
 | Quick answers | 12 cards in a grid. Clicking a card opens its answer in a full-width panel directly under that card's row (no pop-up); click again, the close button or Esc to close, or use Next question |
 | Call to action | Links to Get SOBA and Release Notes |
 
-The 12 features, in order: Screen Edge, Add to Workspace, Quick Capture, Custom Commands, Drop, Later, Pinned, Clipboard, Workspaces, Workspace Lock, Timeline, Menu Bar.
+The 13 features, in order: Screen Edge, Add to Workspace, Quick Capture, Custom Commands, Drop, Later, Pinned, Clipboard, Workspaces, Workspace Lock, Smart Rules, Timeline, Menu Bar.
 
 ## Light and dark mode
 
